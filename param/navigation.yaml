@@ -1,0 +1,33 @@
+navigation_node:
+  ros__parameters:
+    # -------- 토픽 --------
+    scan_topic: /scan # LiDAR 토픽
+    detections_topic: /detections # YOLO 결과 토픽
+    throttle_topic: actuator/thruster/percentage # 쓰로틀 출력 토픽
+    key_degree_topic: actuator/key/degree # 키 각도 출력 토픽
+    status_topic: navigation/status # 현재 모드 출력 토픽
+
+    # -------- 기본 설정 --------
+    tick_hz: 10.0 # 판단 주기
+    image_width: 640.0 # 이미지 가로 크기
+    target_label: person # 추종할 YOLO label
+    detection_timeout_sec: 0.7 # detection 유지 시간
+    scan_timeout_sec: 1.0 # scan 유지 시간
+
+    # -------- 장애물 판단 --------
+    front_sector_deg: 35.0 # 전방 확인 범위, -35~+35도
+    obstacle_distance: 1.2 # 회피 판단 거리
+    stop_distance: 0.5 # 정지 판단 거리
+
+    # -------- 쓰로틀 --------
+    stop_throttle: 0.0 # 정지 쓰로틀
+    track_throttle: 18.0 # 추종 쓰로틀
+    avoid_throttle: 14.0 # 회피 쓰로틀
+    search_throttle: 10.0 # 직진 탐색 쓰로틀
+
+    # -------- 키 조향 --------
+    center_key_degree: 90.0 # 직진 키 각도
+    min_key_degree: 60.0 # 최소 키 각도
+    max_key_degree: 120.0 # 최대 키 각도
+    track_key_delta: 25.0 # 화면 끝에서 최대 조향 각도
+    avoid_key_delta: 24.0 # 회피 조향 각도
